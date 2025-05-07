@@ -1,4 +1,4 @@
-### Streams
+# Streams
 
 ```python
 from jstreams import Stream
@@ -69,7 +69,7 @@ print(Stream(["A", None, "B", None, None, "C", None, None]).non_null().to_list()
 
 ```
 
-#### Stream collectors
+# Stream collectors
 ```python
 def collector_group_by() -> None:
     values = Stream(
