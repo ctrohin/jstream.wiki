@@ -57,7 +57,7 @@ print(Stream(["Test1", "Test2", 1, 2])
 print(Stream([["a", "b"], ["c", "d"]]).flat_map(list).toList())
 # Will output ["a", "b", "c", "d"]
 
-# reduce will produce a single value, my applying the comparator function given as parameter
+# reduce will produce a single value, by applying the comparator function given as parameter
 # in order to decide which value is higher. The comparator function is applied on subsequent elements
 # and only the 'highest' one will be kept
 print(Stream([1, 2, 3, 4, 20, 5, 6]).reduce(max).get_actual())
