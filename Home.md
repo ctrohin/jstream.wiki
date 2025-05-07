@@ -12,6 +12,12 @@ jstreams is a Python library aiming to replicate the following:
 The library is implemented with type safety in mind.
 
 # Installation
-
 Use the package manager [pip](https://pip.pypa.io/en/stable/) to install jstreams.
+```bash
+pip install jstreams
+```
+
+# Examples
+If you wish to check out some example integrations you can visit the [examples](https://github.com/ctrohin/jstream/tree/master/examples) repo, or the [integration tests](https://github.com/ctrohin/jstream/tree/master/tests_integration) repo.
+
 
