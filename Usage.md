@@ -1,9 +1,3 @@
-## Examples
-If you wish to check out some example integrations you can visit the [examples](https://github.com/ctrohin/jstream/tree/master/examples) repo, or the [integration tests](https://github.com/ctrohin/jstream/tree/master/tests_integration) repo.
-
-```bash
-pip install jstreams
-```
 ## Changelog
 ### v2025.5.1
 - Added [eventing](#eventing) framework
