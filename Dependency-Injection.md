@@ -467,20 +467,6 @@ feature_flags = var(list, "feature.flags")
 print(f"Max items: {max_items}, Feature flags: {feature_flags}")
 ```
 
-## `validate_dependencies(dependencies: dict[str, Any]) -> None`
-
-Internal helper function used by resolution decorators to check for invalid dependency names (e.g., private attributes). Exposed publicly but primarily for internal use or custom decorator building.
-
-*   **`dependencies: dict[str, Any]`**: A dictionary mapping attribute/argument names to dependency definitions.
-*   **Raises**: `ValueError` if any key starts with `__` (private attribute).
-
-```python
-from jstreams.ioc import validate_dependencies
-
-# Example usage (typically internal to decorators)
-# validate_dependencies({"public_field": MyDep, "__private_field": AnotherDep}) # Raises ValueError
-```
-
 ## `resolve_dependencies(dependencies: dict[str, Union[type, Dependency]]) -> Callable[[type[T]], type[T]]`
 
 Decorator to inject dependencies into class attributes based on a provided mapping. Uses type or `Dependency` objects to define the injection source. This is a legacy decorator, prefer `@resolve`.
