@@ -1,4 +1,4 @@
-# Class Decorators for Boilerplate Reduction and Concurrency
+# Class Decorators for Boilerplate Reduction, Concurrency and Error handling
 
 The `annotations.py` module provides a collection of Python class and method decorators designed to reduce boilerplate code for common patterns like builders, getters, setters, and to add thread-safety to classes or methods.
 
