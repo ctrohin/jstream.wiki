@@ -1,4 +1,4 @@
-### Predicates
+## Predicates
 Predicates are functions and function wrappers that can be used to filter streams and optionals. **jstreams** contains a comprehensive list of predefined predicates. The names are pretty self explanatory. Here are some of the predicates included:
 - is_true
 - is_false
@@ -49,7 +49,8 @@ The predicates provided fall into one of two categories:
 - functions - can be applied directly to a value
 - function wrappers - take comparison parameters and then can be applied to a value
 
-Examples:
+## Examples
+
 ```python
 from jstreams import is_blank, is_not_blank, is_zero, is_between, not_
 
