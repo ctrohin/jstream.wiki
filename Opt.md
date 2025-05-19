@@ -2,13 +2,13 @@
 
 The `Opt[T]` class in `jstreams.stream.py` is a container designed to represent an optional value, meaning it may or may not contain a non-`None` value of type `T`. It provides a fluent API inspired by Java's `Optional` and similar concepts in functional programming, allowing you to chain operations that only apply if a value is present, helping to avoid explicit `None` checks and potential `AttributeError` or `TypeError` exceptions.
 
-**Core Concepts**
+# **Core Concepts**
 
 *   **Presence**: An `Opt` instance is either "present" (contains a non-`None` value) or "empty" (contains `None`).
 *   **Immutability (Conceptual)**: While the `Opt` object itself is mutable internally (it holds a `__val`), its methods generally return *new* `Opt` instances rather than modifying the original in place, promoting a functional style.
 *   **Fluent API**: Methods are designed to be chained together, making complex conditional logic more readable.
 
-**Creating Opt Instances**
+# **Creating Opt Instances**
 
 *   **`Opt(val: Optional[T])`**: The constructor. Directly creates an `Opt` from a potentially `None` value.
 *   **`Opt.of(value: T)`**: Creates an `Opt` from a non-`None` value. Raises `ValueError` if `value` is `None`. Useful when you expect a value to be present and want an early check.
@@ -52,7 +52,7 @@ opt11 = Opt.first_present(Opt(None), Opt("Fallback"), Opt("Another")) # Opt("Fal
 opt12 = Opt.first_present(Opt(None), Opt(None)) # Opt(None)
 ```
 
-**Checking Presence**
+# **Checking Presence**
 
 *   **`is_present() -> bool`**: Returns `True` if the `Opt` contains a non-`None` value.
 *   **`is_empty() -> bool`**: Returns `True` if the `Opt` contains `None`.
@@ -65,7 +65,7 @@ print(f"opt is present: {opt.is_present()}") # Output: opt is present: True
 print(f"empty_opt is empty: {empty_opt.is_empty()}") # Output: empty_opt is empty: True
 ```
 
-**Getting the Value**
+# **Getting the Value**
 
 *   **`get() -> T`**: Returns the contained value if present. Raises `ValueError` if empty.
 *   **`get_actual() -> Optional[T]`**: Returns the contained value or `None` if empty. Does not raise.
@@ -116,7 +116,7 @@ print(f"or_opt(fallback): {opt_val.or_opt(opt_fallback).get()}") # Output: or_op
 print(f"or_opt(fallback): {opt_none.or_opt(opt_fallback).get()}") # Output: or_opt(fallback): fallback opt
 ```
 
-**Conditional Actions**
+# **Conditional Actions**
 
 *   **`if_present(action: Callable[[T], Any]) -> Opt[T]`**: Executes `action(value)` if present. Returns self.
 *   **`if_present_with(with_val: K, action: Callable[[T, K], Any]) -> Opt[T]`**: Executes `action(value, with_val)` if present. Returns self.
@@ -150,7 +150,7 @@ opt_val.if_matches_opt(lambda x: x is not None, lambda x: print(f"Value is not N
 opt_none.if_matches_opt(lambda x: x is None, lambda x: print("Value is None")) # Output: Value is None
 ```
 
-**Transforming the Value**
+# **Transforming the Value**
 
 *   **`filter(predicate: Union[Predicate[T], Callable[[T], bool]]) -> Opt[T]`**: Returns this `Opt` if present and `predicate(value)` is `True`, otherwise returns an empty `Opt`.
 *   **`filter_with(with_val: K, predicate: Union[PredicateWith[T, K], Callable[[T, K], bool]]) -> Opt[T]`**: Similar to `filter`, but passes `with_val` to the predicate.
@@ -229,7 +229,7 @@ print(f"opt_animal_hint is present: {opt_animal_hint.is_present()}") # Output: o
 # print(f"opt_animal_hint get: {opt_animal_hint.get()}") # Output: opt_animal_hint get: <__main__.Dog object at ...>
 ```
 
-**Combining Opts**
+# **Combining Opts**
 
 *   **`zip(other: Opt[V]) -> Opt[Pair[T, V]]`**: If both this `Opt` and `other` are present, returns an `Opt` containing a `Pair` of their values. Otherwise, returns an empty `Opt`.
 *   **`zip_with(other: Opt[V], zipper: Callable[[T, V], K]) -> Opt[K]`**: If both this `Opt` and `other` are present, applies `zipper(value1, value2)` and returns the result wrapped in an `Opt`. Otherwise, returns an empty `Opt`.
@@ -267,7 +267,7 @@ pair_of_opts_empty = opt_empty_pair.unzip() # Pair(Opt(None), Opt(None))
 print(f"Unzipped Empty Left: {pair_of_opts_empty.left().get_actual()}") # Output: Unzipped Empty Left: None
 ```
 
-**Converting to Stream**
+# **Converting to Stream**
 
 *   **`stream() -> Stream[T]`**: Returns a `Stream` containing the value if present, or an empty `Stream` if empty.
 *   **`flat_stream() -> Stream[T]`**: Returns a `Stream` containing the value if present and not iterable, or a `Stream` containing elements if the value is an iterable. Returns an empty `Stream` if empty.
@@ -298,7 +298,7 @@ print(f"Flat Stream from single Opt (to_list): {flat_stream_from_single_opt.to_l
 print(f"Flat Stream from None Opt (to_list): {flat_stream_from_none_opt.to_list()}") # Output: Flat Stream from None Opt (to_list): []
 ```
 
-**Other Methods**
+# **Other Methods**
 
 *   **`peek(action: Callable[[T], Any]) -> Opt[T]`**: Alias for `if_present`.
 
