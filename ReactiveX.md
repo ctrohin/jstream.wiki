@@ -266,12 +266,8 @@ processed = data_stream.pipe(
     RX.take(int, 3)                     # Takes the first 3 of the transformed distinct items
                                         # Note: RX.take needs a type hint for T,
                                         # but since the previous map changed type to str,
-                                        # this might be better as RX.take(str, 3) or just rx_take(3)
-                                        # if type inference is good.
-                                        # For this example, let's assume it works or use rx_take.
+                                        # we need to specify the type with RX.take(str, 3) or just rx_take(str, 3)
 )
-# For rx_take, the type parameter is often inferred or not strictly needed at runtime
-# if the operator logic doesn't depend on it.
 # Let's use rx_take for simplicity here.
 from jstreams.rx import rx_take
 
@@ -279,7 +275,7 @@ processed_alt = data_stream.pipe(
     RX.filter(lambda x: x > 15),
     RX.map(lambda x: f"Value: {x}"),
     RX.distinct_until_changed(),
-    rx_take(str, 3) # Using rx_take which doesn't require explicit type for T
+    rx_take(str, 3)
 )
 
 
