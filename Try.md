@@ -9,7 +9,7 @@ The `try_opt.py` module provides a powerful `Try` monad and utility functions fo
 
 # Utility Functions
 
-## `catch(fn, logger=None)`
+`catch(fn, logger=None)`
 
 Executes a function `fn`, catches any `Exception`, logs it, and returns an `Optional` result.
 
