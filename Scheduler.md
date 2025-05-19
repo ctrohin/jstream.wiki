@@ -1,4 +1,4 @@
-# scheduler.py - Task Scheduling
+# Task Scheduling
 
 The `scheduler.py` module provides a simple yet effective way to schedule functions to run at specific intervals, at certain times of the day, or based on custom durations. It includes a `Duration` class for time calculations, a singleton scheduler, and convenient decorators for scheduling tasks.
 
