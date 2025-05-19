@@ -430,6 +430,7 @@ print(f"Account 2 final balance: {acc2.balance}")
 # Operations on acc1 and acc2 are independent.
 ```
 
+# Error handling decorators
 
 ## `@default_on_error(default_value: R, catch_exceptions: Optional[list[type]] = None, logger: Optional[Any] = None, log_message: str = ...)`
 
