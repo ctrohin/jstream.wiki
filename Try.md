@@ -1,7 +1,7 @@
-## Try
+# Try
 The `Try` class emulates the behavior and functionality of Java's var.io Try.
 
-## Examples
+# Examples
 ```python
 # The Try class handles a chain of function calls with error handling
 
