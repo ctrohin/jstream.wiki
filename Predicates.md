@@ -2,11 +2,11 @@
 
 This document outlines the API for predicate-related functionalities found in `/home/cristi/jstream/jstreams/predicate.py` and `/home/cristi/jstream/jstreams/stream_predicates.py`. These modules provide a rich set of tools for creating and combining conditions to filter and test data, primarily for use with streams and optionals.
 
-## Predicate Module (`/home/cristi/jstream/jstreams/predicate.py`)
+# Predicate Module (`/home/cristi/jstream/jstreams/predicate.py`)
 
 This module defines the base `Predicate` and `PredicateWith` classes, along with a comprehensive suite of pre-built predicate functions for common use cases.
 
-### Core Predicate Classes
+## Core Predicate Classes
 
 **`Predicate[T]`**
 An abstract base class for predicates that test a single value.
@@ -46,14 +46,14 @@ is_greater_than_other = predicate_with_of(lambda val, other_val: val > other_val
 print(f"is_greater_than_other(10, 5): {is_greater_than_other(10, 5)}") # True
 ```
 
-### Helper Functions for Predicate Creation
+## Helper Functions for Predicate Creation
 
 *   **`predicate_of(predicate: Union[Predicate[T], Callable[[T], bool]]) -> Predicate[T]`**:
     Ensures the input is a `Predicate` instance, wrapping a callable if necessary.
 *   **`predicate_with_of(predicate: Union[PredicateWith[T, K], Callable[[T, K], bool]]) -> PredicateWith[T, K]`**:
     Ensures the input is a `PredicateWith` instance, wrapping a callable if necessary.
 
-### General Purpose Predicates
+## General Purpose Predicates
 
 *   **`is_true(var: bool) -> bool`**: Returns `True` if `var` is `True`.
 *   **`is_false(var: bool) -> bool`**: Returns `True` if `var` is `False`.
@@ -79,7 +79,7 @@ print(f"is_instance(str)('text'): {is_instance(str)('text')}") # True
 print(f"has_length(3)('abc'): {has_length(3)('abc')}") # True
 ```
 
-### Collection/Iterable Predicates
+## Collection/Iterable Predicates
 
 *   **`is_in(it: Iterable[Any]) -> Predicate[Any]`**: Predicate to check if a value is `in` the iterable `it`.
 *   **`is_not_in(it: Iterable[Any]) -> Predicate[Any]`**: Predicate to check if a value is `not in` the iterable `it`.
@@ -94,7 +94,7 @@ print(f"contains(2)(my_list): {contains(2)(my_list)}") # True
 print(f"contains('es')('test'): {contains('es')('test')}") # True
 ```
 
-### String Predicates
+## String Predicates
 
 (Most return `Predicate[Optional[str]]` to gracefully handle `None` inputs in stream pipelines.)
 
@@ -128,7 +128,7 @@ print(f"str_is_digit('123'): {str_is_digit('123')}") # True
 print(f"str_longer_than(3)('hello'): {str_longer_than(3)('hello')}") # True
 ```
 
-### Numeric Predicates
+## Numeric Predicates
 
 (Most return `Predicate[Optional[float]]` or operate on `Optional[int]` / `Optional[float]`.)
 
@@ -156,7 +156,7 @@ print(f"is_in_interval(1, 5)(3.0): {is_in_interval(1, 5)(3.0)}") # True
 print(f"is_higher_than(10)(15): {is_higher_than(10)(15)}") # True
 ```
 
-### Higher-Order Predicates
+## Higher-Order Predicates
 
 *   **`not_(predicate)`**: Returns a predicate that negates the result of the given `predicate`. Handles `Optional` inputs to the wrapped predicate.
 *   **`not_strict(predicate)`**: Similar to `not_`, but for predicates that expect non-`Optional` inputs.
@@ -171,7 +171,7 @@ is_not_blank_strict = not_strict(lambda s: len(s) == 0) # Assuming s is non-None
 # print(f"is_not_blank_strict(''): {is_not_blank_strict('')}") # False
 ```
 
-### Mapping (Dictionary) Predicates
+## Mapping (Dictionary) Predicates
 
 *   **`has_key(key: Any) -> Predicate[Optional[Mapping[Any, Any]]]`**: Checks if a mapping contains `key`.
 *   **`has_value(value: Any) -> Predicate[Optional[Mapping[Any, Any]]]`**: Checks if a mapping contains `value`.
@@ -186,7 +186,7 @@ print(f"has_key('a')(my_dict): {has_key('a')(my_dict)}") # True
 print(f"is_value_in(my_dict)(2): {is_value_in(my_dict)(2)}") # True
 ```
 
-### Default Value Provider (Utility)
+## Default Value Provider (Utility)
 
 *   **`default(default_val: T) -> Callable[[Optional[T]], T]`**:
     Returns a function that provides `default_val` if its input is `None`, otherwise returns the input.
@@ -200,7 +200,7 @@ print(f"get_name_or_default('Cristi'): {get_name_or_default('Cristi')}") # Crist
 print(f"get_name_or_default(None): {get_name_or_default(None)}") # Guest
 ```
 
-## Stream Predicates Module (`/home/cristi/jstream/jstreams/stream_predicates.py`)
+# Stream Predicates Module (`/home/cristi/jstream/jstreams/stream_predicates.py`)
 
 This module provides predicates that operate on or combine other predicates, often for use with `Stream` methods like `all_match`, `any_match`, `none_match`.
 
