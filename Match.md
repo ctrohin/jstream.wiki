@@ -23,7 +23,7 @@ Represents a single case within a match expression. It pairs a condition (`match
 
 ```python
 from jstreams.match import Case
-from jstreams.predicate import is_positive # Assuming is_positive is available
+from jstreams.predicate import is_positive
 
 # Case matching a specific value
 case_for_one = Case(1, "Result is one")
@@ -67,7 +67,7 @@ The main class used to evaluate a value against a sequence of `Case` objects.
 
 ```python
 from jstreams.match import Match, Case, DefaultCase
-from jstreams.predicate import is_positive, is_negative # Assuming these are available
+from jstreams.predicate import is_positive, is_negative
 
 # Example using Match.of()
 value_to_match = 7
@@ -120,7 +120,7 @@ Convenience functions to make creating match expressions more fluent.
 
 ```python
 from jstreams.match import case, match, match_opt, default_case
-from jstreams.predicate import is_none, is_not_none, is_positive # Assuming these are available
+from jstreams.predicate import is_none, is_not_none, is_positive
 
 # Example combining factory functions
 status_code = 200
