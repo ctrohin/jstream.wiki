@@ -2,7 +2,7 @@
 
 This document describes the public API for the threading and scheduling utilities found in `/home/cristi/jstream/jstreams/thread.py` and `/home/cristi/jstream/jstreams/timer.py`. These modules provide base classes for creating cancellable looping threads and functions for scheduling one-time or recurring tasks with simple timer and interval mechanisms.
 
-# Threading Utilities (`/home/cristi/jstream/jstreams/thread.py`)
+# Threads
 
 This module provides abstract base classes for creating threads that run a loop and can be cancelled gracefully.
 
@@ -144,7 +144,7 @@ class SimpleLoop(LoopingThread):
 # print("Helper cancellation complete.")
 ```
 
-# Scheduling Utilities (`/home/cristi/jstream/jstreams/timer.py`)
+# Timers
 
 This module provides simple timer and interval functions using background threads.
 
