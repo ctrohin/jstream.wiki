@@ -113,6 +113,139 @@ config.set_port(9000)
 config.display() # Output: Host: remote.server.com, Port: 9000
 # config.set_api_key("new_secret") would raise AttributeError
 ```
+## `@required_args()`
+
+A class decorator that adds a static method named `required(cls, ...)` to the decorated class. This method allows constructing an instance of the class by providing *only* the arguments for fields that are type-hinted as non-Optional and public (not starting with `_`). Optional fields are initialized to `None`.
+
+*   **Returns**: A decorator function that modifies the class.
+*   **Raises**: `TypeError` if the `required` method is called with an incorrect number or type of arguments.
+
+```python
+from jstreams.annotations import required_args
+from typing import Optional
+
+@required_args()
+class DatabaseConnection:
+    host: str
+    port: int
+    username: str
+    password: str
+    timeout: Optional[int] # Will be None if not provided to 'required'
+    _driver: str # Private, not part of 'required'
+
+    def __init__(self): # A no-arg __init__ is fine, 'required' sets attributes
+        self.timeout = 10 # Default for optional if not set by 'required'
+        self._driver = "default_driver"
+        print("DatabaseConnection __init__ (may be partial before 'required' sets fields)")
+
+    def connect_info(self):
+        return f"Host: {self.host}, Port: {self.port}, User: {self.username}, Timeout: {self.timeout}"
+
+# Use the static 'required' method
+# Positional arguments must match order of declaration of required fields
+conn1 = DatabaseConnection.required("localhost", 5432, "user", "pass")
+print(conn1.connect_info())
+# Output: Host: localhost, Port: 5432, User: user, Timeout: None (because 'required' sets it to None if not a required arg)
+
+# Keyword arguments
+conn2 = DatabaseConnection.required(
+    username="admin",
+    password="secure",
+    host="db.example.com",
+    port=1521
+)
+print(conn2.connect_info())
+# Output: Host: db.example.com, Port: 1521, User: admin, Timeout: None
+```
+
+## `@all_args()`
+
+A class decorator that adds a static method named `all(cls, ...)` to the decorated class. This method allows constructing an instance of the class by providing arguments for *all* public type-hinted fields (both non-Optional and Optional).
+
+*   **Returns**: A decorator function that modifies the class.
+*   **Raises**: `TypeError` if the `all` method is called with an incorrect number or type of arguments.
+
+```python
+from jstreams.annotations import all_args
+from typing import Optional
+
+@all_args()
+class APIClientConfig:
+    base_url: str
+    api_key: str
+    retries: Optional[int]
+    user_agent: Optional[str]
+    _internal_setting: bool # Private, not part of 'all'
+
+    def __init__(self): # No-arg __init__ is fine
+        self._internal_setting = True
+        print("APIClientConfig __init__")
+
+    def details(self):
+        return f"URL: {self.base_url}, Key: {self.api_key[:4]}..., Retries: {self.retries}, Agent: {self.user_agent}"
+
+# Use the static 'all' method
+# All public type-hinted fields must be provided
+client_cfg1 = APIClientConfig.all(
+    "https://api.example.com",
+    "secretkey123",
+    3, # retries
+    "MyClient/1.0" # user_agent
+)
+print(client_cfg1.details())
+# Output: URL: https://api.example.com, Key: secr..., Retries: 3, Agent: MyClient/1.0
+
+client_cfg2 = APIClientConfig.all(
+    base_url="https://another.api",
+    api_key="anotherkey456",
+    retries=None, # Optional fields can be None
+    user_agent=None
+)
+print(client_cfg2.details())
+# Output: URL: https://another.api, Key: anot..., Retries: None, Agent: None
+```
+
+## `@validate_args(rules: Optional[dict[str, Predicate[Any]]] = None)`
+
+A function or method decorator that validates arguments against their type hints at runtime. It can also apply custom validation rules using predicates.
+
+*   **`rules (Optional[dict[str, Predicate[Any]]])`**: An optional dictionary mapping argument names to `Predicate` objects (from `jstreams.predicate`). If a rule is provided for an argument, the argument's value must satisfy the predicate.
+*   **Returns**: A decorator that wraps the input function, adding argument validation.
+*   **Raises**: `TypeError` if an argument's type does not match its type hint or if a custom validation rule fails.
+
+```python
+from jstreams.annotations import validate_args
+from jstreams.predicate import is_positive, str_longer_than # Assuming these predicates
+from typing import Optional, List
+
+@validate_args(rules={
+    "age": is_positive,
+    "name": str_longer_than(1)
+})
+def create_user(name: str, age: int, email: Optional[str] = None, tags: List[str] = []):
+    print(f"Creating user: {name}, Age: {age}, Email: {email}, Tags: {tags}")
+
+create_user("Cristi", 30, "cristi@example.com", ["dev", "python"]) # OK
+
+try:
+    create_user("C", 30) # Fails name rule (str_longer_than(1))
+except TypeError as e:
+    print(f"Validation Error: {e}")
+# Output: Validation Error: Argument 'name' for create_user does not match the given predicate
+
+try:
+    create_user("ValidName", -5) # Fails age rule (is_positive)
+except TypeError as e:
+    print(f"Validation Error: {e}")
+# Output: Validation Error: Argument 'age' for create_user does not match the given predicate
+
+try:
+    create_user("ValidName", "thirty") # Fails type hint for age
+except TypeError as e:
+    print(f"Validation Error: {e}")
+# Output: Validation Error: Argument 'age' for create_user expected type <class 'int'>, but got str.
+```
+
 
 ## `@locked()`
 
@@ -297,138 +430,6 @@ print(f"Account 2 final balance: {acc2.balance}")
 # Operations on acc1 and acc2 are independent.
 ```
 
-## `@required_args()`
-
-A class decorator that adds a static method named `required(cls, ...)` to the decorated class. This method allows constructing an instance of the class by providing *only* the arguments for fields that are type-hinted as non-Optional and public (not starting with `_`). Optional fields are initialized to `None`.
-
-*   **Returns**: A decorator function that modifies the class.
-*   **Raises**: `TypeError` if the `required` method is called with an incorrect number or type of arguments.
-
-```python
-from jstreams.annotations import required_args
-from typing import Optional
-
-@required_args()
-class DatabaseConnection:
-    host: str
-    port: int
-    username: str
-    password: str
-    timeout: Optional[int] # Will be None if not provided to 'required'
-    _driver: str # Private, not part of 'required'
-
-    def __init__(self): # A no-arg __init__ is fine, 'required' sets attributes
-        self.timeout = 10 # Default for optional if not set by 'required'
-        self._driver = "default_driver"
-        print("DatabaseConnection __init__ (may be partial before 'required' sets fields)")
-
-    def connect_info(self):
-        return f"Host: {self.host}, Port: {self.port}, User: {self.username}, Timeout: {self.timeout}"
-
-# Use the static 'required' method
-# Positional arguments must match order of declaration of required fields
-conn1 = DatabaseConnection.required("localhost", 5432, "user", "pass")
-print(conn1.connect_info())
-# Output: Host: localhost, Port: 5432, User: user, Timeout: None (because 'required' sets it to None if not a required arg)
-
-# Keyword arguments
-conn2 = DatabaseConnection.required(
-    username="admin",
-    password="secure",
-    host="db.example.com",
-    port=1521
-)
-print(conn2.connect_info())
-# Output: Host: db.example.com, Port: 1521, User: admin, Timeout: None
-```
-
-## `@all_args()`
-
-A class decorator that adds a static method named `all(cls, ...)` to the decorated class. This method allows constructing an instance of the class by providing arguments for *all* public type-hinted fields (both non-Optional and Optional).
-
-*   **Returns**: A decorator function that modifies the class.
-*   **Raises**: `TypeError` if the `all` method is called with an incorrect number or type of arguments.
-
-```python
-from jstreams.annotations import all_args
-from typing import Optional
-
-@all_args()
-class APIClientConfig:
-    base_url: str
-    api_key: str
-    retries: Optional[int]
-    user_agent: Optional[str]
-    _internal_setting: bool # Private, not part of 'all'
-
-    def __init__(self): # No-arg __init__ is fine
-        self._internal_setting = True
-        print("APIClientConfig __init__")
-
-    def details(self):
-        return f"URL: {self.base_url}, Key: {self.api_key[:4]}..., Retries: {self.retries}, Agent: {self.user_agent}"
-
-# Use the static 'all' method
-# All public type-hinted fields must be provided
-client_cfg1 = APIClientConfig.all(
-    "https://api.example.com",
-    "secretkey123",
-    3, # retries
-    "MyClient/1.0" # user_agent
-)
-print(client_cfg1.details())
-# Output: URL: https://api.example.com, Key: secr..., Retries: 3, Agent: MyClient/1.0
-
-client_cfg2 = APIClientConfig.all(
-    base_url="https://another.api",
-    api_key="anotherkey456",
-    retries=None, # Optional fields can be None
-    user_agent=None
-)
-print(client_cfg2.details())
-# Output: URL: https://another.api, Key: anot..., Retries: None, Agent: None
-```
-
-## `@validate_args(rules: Optional[dict[str, Predicate[Any]]] = None)`
-
-A function or method decorator that validates arguments against their type hints at runtime. It can also apply custom validation rules using predicates.
-
-*   **`rules (Optional[dict[str, Predicate[Any]]])`**: An optional dictionary mapping argument names to `Predicate` objects (from `jstreams.predicate`). If a rule is provided for an argument, the argument's value must satisfy the predicate.
-*   **Returns**: A decorator that wraps the input function, adding argument validation.
-*   **Raises**: `TypeError` if an argument's type does not match its type hint or if a custom validation rule fails.
-
-```python
-from jstreams.annotations import validate_args
-from jstreams.predicate import is_positive, str_longer_than # Assuming these predicates
-from typing import Optional, List
-
-@validate_args(rules={
-    "age": is_positive,
-    "name": str_longer_than(1)
-})
-def create_user(name: str, age: int, email: Optional[str] = None, tags: List[str] = []):
-    print(f"Creating user: {name}, Age: {age}, Email: {email}, Tags: {tags}")
-
-create_user("Cristi", 30, "cristi@example.com", ["dev", "python"]) # OK
-
-try:
-    create_user("C", 30) # Fails name rule (str_longer_than(1))
-except TypeError as e:
-    print(f"Validation Error: {e}")
-# Output: Validation Error: Argument 'name' for create_user does not match the given predicate
-
-try:
-    create_user("ValidName", -5) # Fails age rule (is_positive)
-except TypeError as e:
-    print(f"Validation Error: {e}")
-# Output: Validation Error: Argument 'age' for create_user does not match the given predicate
-
-try:
-    create_user("ValidName", "thirty") # Fails type hint for age
-except TypeError as e:
-    print(f"Validation Error: {e}")
-# Output: Validation Error: Argument 'age' for create_user expected type <class 'int'>, but got str.
-```
 
 ## `@default_on_error(default_value: R, catch_exceptions: Optional[list[type]] = None, logger: Optional[Any] = None, log_message: str = ...)`
 
