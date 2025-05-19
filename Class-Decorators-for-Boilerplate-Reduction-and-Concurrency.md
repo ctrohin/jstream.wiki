@@ -2,7 +2,7 @@
 
 The `annotations.py` module provides a collection of Python class and method decorators designed to reduce boilerplate code for common patterns like builders, getters, setters, and to add thread-safety to classes or methods.
 
-# Decorators
+# Boilerplate reduction decorators
 
 ## `@builder()`
 
@@ -245,7 +245,7 @@ except TypeError as e:
     print(f"Validation Error: {e}")
 # Output: Validation Error: Argument 'age' for create_user expected type <class 'int'>, but got str.
 ```
-
+# Concurrency decorators
 
 ## `@locked()`
 
