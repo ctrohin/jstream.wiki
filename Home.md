@@ -9,7 +9,7 @@ jstreams is a Python library aiming to replicate the following:
 - a simple [state management](#state-management-api) API
 - a [task scheduler](#scheduler) with support for decorated functions and on-demand scheduling
 - an [eventing](#eventing) framework that supports event publishing an subscribing
-- [annotations](#annotations) such as `@builder`, `@setter`, `@getter`, `@synchronized` and `@synchronized_static`, `@required_args`, `@validate_args`,`@default_on_error` for reducing boilerplate code
+- [annotations](https://github.com/ctrohin/jstream/wiki/Decorators) such as `@builder`, `@setter`, `@getter`, `@synchronized` and `@synchronized_static`, `@required_args`, `@validate_args`,`@default_on_error` for reducing boilerplate code
 The library is implemented with type safety in mind.
 
 # Installation
