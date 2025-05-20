@@ -1,6 +1,6 @@
 # What is jstreams?
 jstreams is a Python library aiming to replicate the following:
-- Java [Streams](#streams) and [Optional](#opt) functionality.
+- Java [Streams](https://github.com/ctrohin/jstream/wiki/Streams-API) and [Optional](#opt) functionality.
 - a basic [ReactiveX](#reactivex) implementation
 - a minimal replication of Java's vavr.io [Try](#try)
 - a [dependency injection](#dependency-injection-container) container
