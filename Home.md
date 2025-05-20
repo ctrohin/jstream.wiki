@@ -11,6 +11,7 @@ jstreams is a Python library aiming to replicate the following:
 - an [eventing](https://github.com/ctrohin/jstream/wiki/Eventing) framework that supports event publishing an subscribing
 - [annotations](https://github.com/ctrohin/jstream/wiki/Decorators) such as `@builder`, `@setter`, `@getter`, `@synchronized` and `@synchronized_static`, `@required_args`, `@validate_args`,`@default_on_error` for reducing boilerplate code
 The library is implemented with type safety in mind.
+- object [serialization](https://github.com/ctrohin/jstream/wiki/Serialization) to JSON objects decorators and utility functions (similar to Java's Jackson library)
 
 # Installation
 Use the package manager [pip](https://pip.pypa.io/en/stable/) to install jstreams.
