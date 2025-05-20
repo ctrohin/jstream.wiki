@@ -5,9 +5,9 @@ jstreams is a Python library aiming to replicate the following:
 - a minimal replication of Java's vavr.io [Try](https://github.com/ctrohin/jstream/wiki/Try)
 - a [dependency injection](#dependency-injection-container) container
 - functional [pattern matching](https://github.com/ctrohin/jstream/wiki/Match) (similar to vavr.io's `Match` -> `Case`)
-- looping threads as well as JavaScript-like [timer](#timer) and [interval](#interval) functionality
+- looping threads as well as JavaScript-like [timer and interval](https://github.com/ctrohin/jstream/wiki/Threads-and-timers) functionality
 - a simple [state management](#state-management-api) API
-- a [task scheduler](#scheduler) with support for decorated functions and on-demand scheduling
+- a [task scheduler](https://github.com/ctrohin/jstream/wiki/Scheduler) with support for decorated functions and on-demand scheduling
 - an [eventing](#eventing) framework that supports event publishing an subscribing
 - [annotations](https://github.com/ctrohin/jstream/wiki/Decorators) such as `@builder`, `@setter`, `@getter`, `@synchronized` and `@synchronized_static`, `@required_args`, `@validate_args`,`@default_on_error` for reducing boilerplate code
 The library is implemented with type safety in mind.
