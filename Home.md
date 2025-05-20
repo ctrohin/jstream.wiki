@@ -5,7 +5,7 @@ jstreams is a Python library aiming to replicate the following:
 - a minimal replication of Java's vavr.io [Try](#try)
 - a [dependency injection](#dependency-injection-container) container
 - functional pattern matching (similar to vavr.io's `Match` -> `Case`)
-- some utility classes for [threads](#threads) as well as JavaScript-like [timer](#timer) and [interval](#interval) functionality
+- looping threads as well as JavaScript-like [timer](#timer) and [interval](#interval) functionality
 - a simple [state management](#state-management-api) API
 - a [task scheduler](#scheduler) with support for decorated functions and on-demand scheduling
 - an [eventing](#eventing) framework that supports event publishing an subscribing
