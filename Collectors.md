@@ -1,12 +1,10 @@
-# `collectors.py`
+The `collectors` module provides a suite of functions and a utility class (`Collectors`) for performing terminal operations on iterables, typically in conjunction with a Stream-like API. These collectors allow for the transformation of elements from an iterable into various collection types or summary statistics.
 
-The `collectors.py` module provides a suite of functions and a utility class (`Collectors`) for performing terminal operations on iterables, typically in conjunction with a Stream-like API. These collectors allow for the transformation of elements from an iterable into various collection types or summary statistics.
-
-## Standalone Collector Functions
+# Standalone Collector Functions
 
 These functions can be used directly to process iterables.
 
-### `grouping_by(group_by, elements)`
+## `grouping_by(group_by, elements)`
 
 Groups elements of an iterable into a dictionary based on a classification function.
 
@@ -39,7 +37,7 @@ grouped = grouping_by(lambda s: s[0], data)
 print(grouped)
 ```
 
-### `grouping_by_mapping(group_by, elements, mapper)`
+## `grouping_by_mapping(group_by, elements, mapper)`
 
 Groups elements of an iterable into a dictionary based on a classification function, applying a mapping function to the elements before storing them in the lists.
 
@@ -79,7 +77,7 @@ grouped_and_mapped = grouping_by_mapping(
 print(grouped_and_mapped)
 ```
 
-### `joining(separator, elements)`
+## `joining(separator, elements)`
 
 Concatenates the elements of an iterable of strings into a single string, separated by the specified separator.
 
@@ -109,13 +107,13 @@ csv_line = joining(",", ["id", "name", "value"])
 print(csv_line)
 ```
 
-## `Collectors` Class
+# `Collectors` Class
 
 Provides static methods that return collector functions. These collector functions are designed to be used with a `Stream.collect_using()` method (or similar) to transform a stream into a different collection type or a summary value.
 
 *(Assume `stream_instance` is an instance of a Stream class that has a `collect_using` method)*
 
-### `Collectors.to_list()`
+## `Collectors.to_list()`
 
 Returns a collector function that accumulates stream elements into a list.
 
@@ -140,7 +138,7 @@ from jstreams.collectors import Collectors
 # print(my_list)
 ```
 
-### `Collectors.to_set()`
+## `Collectors.to_set()`
 
 Returns a collector function that accumulates stream elements into a set. Duplicate elements will be removed.
 
@@ -164,7 +162,7 @@ from jstreams.collectors import Collectors
 # print(my_set)
 ```
 
-### `Collectors.to_tuple()`
+## `Collectors.to_tuple()`
 
 Returns a collector function that accumulates stream elements into a tuple.
 
@@ -188,7 +186,7 @@ from jstreams.collectors import Collectors
 # print(my_tuple)
 ```
 
-### `Collectors.grouping_by(group_by_func)`
+## `Collectors.grouping_by(group_by_func)`
 
 Returns a collector function that groups elements into a dictionary based on a classification function. The classification function (`group_by_func`) is applied to each element, and the result is used as the key in the dictionary. Each value in the dictionary is a list of elements that produced the corresponding key.
 
@@ -218,7 +216,7 @@ from jstreams.collectors import Collectors
 # print(grouped_dict)
 ```
 
-### `Collectors.grouping_by_mapping(group_by_func, mapper)`
+## `Collectors.grouping_by_mapping(group_by_func, mapper)`
 
 Returns a collector function that groups mapped elements into a dictionary based on a classification function. The classification function (`group_by_func`) is applied to each original element for key determination. The `mapper` function transforms each element before it's added to the list associated with its key.
 
@@ -252,7 +250,7 @@ from jstreams.collectors import Collectors
 # print(grouped_mapped_dict)
 ```
 
-### `Collectors.partitioning_by(condition)`
+## `Collectors.partitioning_by(condition)`
 
 Returns a collector function that partitions elements into a dictionary based on whether they satisfy a given predicate (condition). The dictionary will have two keys: `True` and `False`.
 
@@ -282,7 +280,7 @@ from jstreams.collectors import Collectors
 # print(partitioned_dict)
 ```
 
-### `Collectors.partitioning_by_mapping(condition, mapper)`
+## `Collectors.partitioning_by_mapping(condition, mapper)`
 
 Returns a collector function that partitions mapped elements into a dictionary based on whether the original elements satisfy a given predicate. The `mapper` function transforms elements before they are added to the respective lists.
 
@@ -316,7 +314,7 @@ from jstreams.collectors import Collectors
 # print(partitioned_mapped_dict)
 ```
 
-### `Collectors.joining(separator="")`
+## `Collectors.joining(separator="")`
 
 Returns a collector function that concatenates string elements into a single string, separated by the specified separator.
 
@@ -349,7 +347,7 @@ from jstreams.collectors import Collectors
 # print(joined_string_no_sep)
 ```
 
-### `Collectors.counting()`
+## `Collectors.counting()`
 
 Returns a collector function that counts the number of elements.
 
@@ -374,7 +372,7 @@ from jstreams.collectors import Collectors
 # print(count)
 ```
 
-### `Collectors.summing_int()`
+## `Collectors.summing_int()`
 
 Returns a collector function that sums integer elements. Assumes the iterable contains integers.
 
@@ -399,7 +397,7 @@ from jstreams.collectors import Collectors
 # print(total)
 ```
 
-### `Collectors.summing_float()`
+## `Collectors.summing_float()`
 
 Returns a collector function that sums float elements. Assumes the iterable contains floats.
 
@@ -424,7 +422,7 @@ from jstreams.collectors import Collectors
 # print(total)
 ```
 
-### `Collectors.averaging_int()`
+## `Collectors.averaging_int()`
 
 Returns a collector function that calculates the average of integer elements. The result is always a float. Returns `None` if the iterable is empty.
 
@@ -454,7 +452,7 @@ from jstreams.collectors import Collectors
 # print(avg_empty)
 ```
 
-### `Collectors.averaging_float()`
+## `Collectors.averaging_float()`
 
 Returns a collector function that calculates the average of float elements. Returns `None` if the iterable is empty.
 
@@ -484,7 +482,7 @@ from jstreams.collectors import Collectors
 # print(avg_empty)
 ```
 
-### `Collectors.max_by(comparator)`
+## `Collectors.max_by(comparator)`
 
 Returns a collector function that finds the maximum element according to the provided comparator. Returns an empty `Opt` (a custom optional type) if the iterable is empty.
 
@@ -525,7 +523,7 @@ from jstreams.collectors import Collectors
 # print(max_empty_opt.is_present())
 ```
 
-### `Collectors.min_by(comparator)`
+## `Collectors.min_by(comparator)`
 
 Returns a collector function that finds the minimum element according to the provided comparator. Returns an empty `Opt` (a custom optional type) if the iterable is empty.
 
