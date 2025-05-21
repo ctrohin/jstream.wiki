@@ -1,8 +1,8 @@
-The `collectors` module provides a suite of functions and a utility class (`Collectors`) for performing terminal operations on iterables, typically in conjunction with a Stream-like API. These collectors allow for the transformation of elements from an iterable into various collection types or summary statistics.
+The `collectors` module provides a suite of functions and a utility class (`Collectors`) for performing terminal operations on iterables, typically in conjunction with the `jstreams.stream.Stream` API. These collectors allow for the transformation of elements from a stream or iterable into various collection types or summary statistics.
 
 # Standalone Collector Functions
 
-These functions can be used directly to process iterables.
+These functions can be used directly to process iterables. While they can be used independently, they also form the basis for some of the collectors provided by the `Collectors` class.
 
 ## `grouping_by(group_by, elements)`
 
@@ -109,9 +109,7 @@ print(csv_line)
 
 # `Collectors` Class
 
-Provides static methods that return collector functions. These collector functions are designed to be used with a `Stream.collect_using()` method (or similar) to transform a stream into a different collection type or a summary value.
-
-*(Assume `stream_instance` is an instance of a Stream class that has a `collect_using` method)*
+Provides static methods that return collector functions. These collector functions are designed to be used with `Stream.collect_using()` to transform a stream into a different collection type or a summary value.
 
 ## `Collectors.to_list()`
 
@@ -128,14 +126,12 @@ def to_list() -> Callable[[Iterable[T]], list[T]]
 
 **Example:**
 ```python
-# Assuming Stream is defined and stream_instance is a Stream of numbers
-# from jstreams import Stream (hypothetical)
+from jstreams.stream import Stream
 from jstreams.collectors import Collectors
 
-# stream_instance = Stream.of(1, 2, 3, 2, 4)
-# my_list = stream_instance.collect_using(Collectors.to_list())
-# my_list would be: [1, 2, 3, 2, 4]
-# print(my_list)
+my_list = Stream([1, 2, 3, 2, 4]).collect_using(Collectors.to_list())
+# my_list will be: [1, 2, 3, 2, 4]
+print(my_list)
 ```
 
 ## `Collectors.to_set()`
@@ -153,13 +149,12 @@ def to_set() -> Callable[[Iterable[T]], set[T]]
 
 **Example:**
 ```python
-# from jstreams import Stream (hypothetical)
+from jstreams.stream import Stream
 from jstreams.collectors import Collectors
 
-# stream_instance = Stream.of(1, 2, 3, 2, 4)
-# my_set = stream_instance.collect_using(Collectors.to_set())
-# my_set would be: {1, 2, 3, 4}
-# print(my_set)
+my_set = Stream([1, 2, 3, 2, 4]).collect_using(Collectors.to_set())
+# my_set will be: {1, 2, 3, 4}
+print(my_set)
 ```
 
 ## `Collectors.to_tuple()`
@@ -177,13 +172,12 @@ def to_tuple() -> Callable[[Iterable[T]], tuple[T, ...]]
 
 **Example:**
 ```python
-# from jstreams import Stream (hypothetical)
+from jstreams.stream import Stream
 from jstreams.collectors import Collectors
 
-# stream_instance = Stream.of(1, 2, 3, 2, 4)
-# my_tuple = stream_instance.collect_using(Collectors.to_tuple())
-# my_tuple would be: (1, 2, 3, 2, 4)
-# print(my_tuple)
+my_tuple = Stream([1, 2, 3, 2, 4]).collect_using(Collectors.to_tuple())
+# my_tuple will be: (1, 2, 3, 2, 4)
+print(my_tuple)
 ```
 
 ## `Collectors.grouping_by(group_by_func)`
@@ -206,14 +200,15 @@ def grouping_by(
 
 **Example:**
 ```python
-# from jstreams import Stream (hypothetical)
+from jstreams.stream import Stream
 from jstreams.collectors import Collectors
 
-# words = ["apple", "apricot", "banana", "blueberry"]
-# stream_instance = Stream.of_iterable(words)
-# grouped_dict = stream_instance.collect_using(Collectors.grouping_by(lambda x: x[0]))
-# grouped_dict would be: {'a': ['apple', 'apricot'], 'b': ['banana', 'blueberry']}
-# print(grouped_dict)
+words = ["apple", "apricot", "banana", "blueberry"]
+grouped_dict = Stream(words).collect_using(
+    Collectors.grouping_by(lambda x: x[0])
+)
+# grouped_dict will be: {'a': ['apple', 'apricot'], 'b': ['banana', 'blueberry']}
+print(grouped_dict)
 ```
 
 ## `Collectors.grouping_by_mapping(group_by_func, mapper)`
@@ -238,16 +233,15 @@ def grouping_by_mapping(
 
 **Example:**
 ```python
-# from jstreams import Stream (hypothetical)
+from jstreams.stream import Stream
 from jstreams.collectors import Collectors
 
-# words = ["apple", "apricot", "banana"]
-# stream_instance = Stream.of_iterable(words)
-# grouped_mapped_dict = stream_instance.collect_using(
-#     Collectors.grouping_by_mapping(lambda x: x[0], lambda x: x.upper())
-# )
-# grouped_mapped_dict would be: {'a': ['APPLE', 'APRICOT'], 'b': ['BANANA']}
-# print(grouped_mapped_dict)
+words = ["apple", "apricot", "banana"]
+grouped_mapped_dict = Stream(words).collect_using(
+    Collectors.grouping_by_mapping(lambda x: x[0], lambda x: x.upper())
+)
+# grouped_mapped_dict will be: {'a': ['APPLE', 'APRICOT'], 'b': ['BANANA']}
+print(grouped_mapped_dict)
 ```
 
 ## `Collectors.partitioning_by(condition)`
@@ -270,14 +264,15 @@ def partitioning_by(
 
 **Example:**
 ```python
-# from jstreams import Stream (hypothetical)
+from jstreams.stream import Stream
 from jstreams.collectors import Collectors
 
-# numbers = [1, 2, 3, 4, 5, 6]
-# stream_instance = Stream.of_iterable(numbers)
-# partitioned_dict = stream_instance.collect_using(Collectors.partitioning_by(lambda x: x % 2 == 0))
-# partitioned_dict would be: {True: [2, 4, 6], False: [1, 3, 5]}
-# print(partitioned_dict)
+numbers = [1, 2, 3, 4, 5, 6]
+partitioned_dict = Stream(numbers).collect_using(
+    Collectors.partitioning_by(lambda x: x % 2 == 0)
+)
+# partitioned_dict will be: {True: [2, 4, 6], False: [1, 3, 5]}
+print(partitioned_dict)
 ```
 
 ## `Collectors.partitioning_by_mapping(condition, mapper)`
@@ -302,16 +297,15 @@ def partitioning_by_mapping(
 
 **Example:**
 ```python
-# from jstreams import Stream (hypothetical)
+from jstreams.stream import Stream
 from jstreams.collectors import Collectors
 
-# numbers = [1, 2, 3, 4]
-# stream_instance = Stream.of_iterable(numbers)
-# partitioned_mapped_dict = stream_instance.collect_using(
-#     Collectors.partitioning_by_mapping(lambda x: x % 2 == 0, lambda x: x * 10)
-# )
-# partitioned_mapped_dict would be: {True: [20, 40], False: [10, 30]}
-# print(partitioned_mapped_dict)
+numbers = [1, 2, 3, 4]
+partitioned_mapped_dict = Stream(numbers).collect_using(
+    Collectors.partitioning_by_mapping(lambda x: x % 2 == 0, lambda x: x * 10)
+)
+# partitioned_mapped_dict will be: {True: [20, 40], False: [10, 30]}
+print(partitioned_mapped_dict)
 ```
 
 ## `Collectors.joining(separator="")`
@@ -332,19 +326,20 @@ def joining(separator: str = "") -> Callable[[Iterable[str]], str]
 
 **Example:**
 ```python
-# from jstreams import Stream (hypothetical)
+from jstreams.stream import Stream
 from jstreams.collectors import Collectors
 
-# words = ["jstreams", "is", "cool"]
-# stream_of_strings = Stream.of_iterable(words)
-#
-# joined_string = stream_of_strings.collect_using(Collectors.joining(" "))
-# joined_string would be: "jstreams is cool"
-# print(joined_string)
-#
-# joined_string_no_sep = stream_of_strings.collect_using(Collectors.joining())
-# joined_string_no_sep would be: "jstreamsiscool"
-# print(joined_string_no_sep)
+words = ["jstreams", "is", "cool"]
+
+joined_string = Stream(words).collect_using(Collectors.joining(" "))
+# joined_string will be: "jstreams is cool"
+print(joined_string)
+
+# Note: A stream can typically only be consumed once.
+# Recreate for the next example if the original stream was consumed.
+joined_string_no_sep = Stream(words).collect_using(Collectors.joining())
+# joined_string_no_sep will be: "jstreamsiscool"
+print(joined_string_no_sep)
 ```
 
 ## `Collectors.counting()`
@@ -362,14 +357,13 @@ def counting() -> Callable[[Iterable[Any]], int]
 
 **Example:**
 ```python
-# from jstreams import Stream (hypothetical)
+from jstreams.stream import Stream
 from jstreams.collectors import Collectors
 
-# items = [10, 20, 30, 40]
-# stream_instance = Stream.of_iterable(items)
-# count = stream_instance.collect_using(Collectors.counting())
-# count would be: 4
-# print(count)
+items = [10, 20, 30, 40]
+count = Stream(items).collect_using(Collectors.counting())
+# count will be: 4
+print(count)
 ```
 
 ## `Collectors.summing_int()`
@@ -387,14 +381,13 @@ def summing_int() -> Callable[[Iterable[int]], int]
 
 **Example:**
 ```python
-# from jstreams import Stream (hypothetical)
+from jstreams.stream import Stream
 from jstreams.collectors import Collectors
 
-# numbers = [1, 2, 3, 4, 5]
-# stream_of_ints = Stream.of_iterable(numbers)
-# total = stream_of_ints.collect_using(Collectors.summing_int())
-# total would be: 15
-# print(total)
+numbers = [1, 2, 3, 4, 5]
+total = Stream(numbers).collect_using(Collectors.summing_int())
+# total will be: 15
+print(total)
 ```
 
 ## `Collectors.summing_float()`
@@ -412,14 +405,13 @@ def summing_float() -> Callable[[Iterable[float]], float]
 
 **Example:**
 ```python
-# from jstreams import Stream (hypothetical)
+from jstreams.stream import Stream
 from jstreams.collectors import Collectors
 
-# numbers = [1.5, 2.5, 3.0]
-# stream_of_floats = Stream.of_iterable(numbers)
-# total = stream_of_floats.collect_using(Collectors.summing_float())
-# total would be: 7.0
-# print(total)
+numbers = [1.5, 2.5, 3.0]
+total = Stream(numbers).collect_using(Collectors.summing_float())
+# total will be: 7.0
+print(total)
 ```
 
 ## `Collectors.averaging_int()`
@@ -437,19 +429,17 @@ def averaging_int() -> Callable[[Iterable[int]], Optional[float]]
 
 **Example:**
 ```python
-# from jstreams import Stream (hypothetical)
+from jstreams.stream import Stream
 from jstreams.collectors import Collectors
 
-# numbers = [1, 2, 3, 4, 5]
-# stream_of_ints = Stream.of_iterable(numbers)
-# avg = stream_of_ints.collect_using(Collectors.averaging_int())
-# avg would be: 3.0
-# print(avg)
+numbers = [1, 2, 3, 4, 5]
+avg = Stream(numbers).collect_using(Collectors.averaging_int())
+# avg will be: 3.0
+print(avg)
 
-# empty_stream = Stream.of_iterable([])
-# avg_empty = empty_stream.collect_using(Collectors.averaging_int())
-# avg_empty would be: None
-# print(avg_empty)
+avg_empty = Stream([]).collect_using(Collectors.averaging_int())
+# avg_empty will be: None
+print(avg_empty)
 ```
 
 ## `Collectors.averaging_float()`
@@ -467,24 +457,22 @@ def averaging_float() -> Callable[[Iterable[float]], Optional[float]]
 
 **Example:**
 ```python
-# from jstreams import Stream (hypothetical)
+from jstreams.stream import Stream
 from jstreams.collectors import Collectors
 
-# numbers = [1.0, 2.5, 3.5, 5.0]
-# stream_of_floats = Stream.of_iterable(numbers)
-# avg = stream_of_floats.collect_using(Collectors.averaging_float())
-# avg would be: 3.0
-# print(avg)
+numbers = [1.0, 2.5, 3.5, 5.0]
+avg = Stream(numbers).collect_using(Collectors.averaging_float())
+# avg will be: 3.0
+print(avg)
 
-# empty_stream = Stream.of_iterable([])
-# avg_empty = empty_stream.collect_using(Collectors.averaging_float())
-# avg_empty would be: None
-# print(avg_empty)
+avg_empty = Stream([]).collect_using(Collectors.averaging_float())
+# avg_empty will be: None
+print(avg_empty)
 ```
 
 ## `Collectors.max_by(comparator)`
 
-Returns a collector function that finds the maximum element according to the provided comparator. Returns an empty `Opt` (a custom optional type) if the iterable is empty.
+Returns a collector function that finds the maximum element according to the provided comparator. Returns an empty `Opt` if the iterable is empty.
 
 **Signature:**
 ```python
@@ -500,32 +488,31 @@ def max_by(comparator: Callable[[T, T], int]) -> Callable[[Iterable[T]], Opt[T]]
 
 **Example:**
 ```python
-# from jstreams import Stream (hypothetical)
-# from jstreams.stream import Opt (hypothetical)
+from jstreams.stream import Stream, Opt
 from jstreams.collectors import Collectors
 
-# items = [{"name": "A", "value": 10}, {"name": "B", "value": 5}, {"name": "C", "value": 15}]
-# stream_instance = Stream.of_iterable(items)
-#
-# def compare_items(item1, item2):
-#     if item1["value"] > item2["value"]: return 1
-#     if item1["value"] < item2["value"]: return -1
-#     return 0
-#
-# max_opt = stream_instance.collect_using(Collectors.max_by(compare_items))
-# if max_opt.is_present():
-#     # max_opt.get() would be: {"name": "C", "value": 15}
-#     print(max_opt.get())
-#
-# empty_stream = Stream.of_iterable([])
-# max_empty_opt = empty_stream.collect_using(Collectors.max_by(compare_items))
-# # max_empty_opt.is_present() would be False
-# print(max_empty_opt.is_present())
+items = [{"name": "A", "value": 10}, {"name": "B", "value": 5}, {"name": "C", "value": 15}]
+
+def compare_items_value(item1, item2):
+    if item1["value"] > item2["value"]: return 1
+    if item1["value"] < item2["value"]: return -1
+    return 0
+
+max_opt: Opt[dict] = Stream(items).collect_using(Collectors.max_by(compare_items_value))
+if max_opt.is_present():
+    # max_opt.get() will be: {"name": "C", "value": 15}
+    print(f"Max item: {max_opt.get()}")
+else:
+    print("No max item found.")
+
+empty_max_opt: Opt[dict] = Stream([]).collect_using(Collectors.max_by(compare_items_value))
+# empty_max_opt.is_present() will be False
+print(f"Is max present in empty stream? {empty_max_opt.is_present()}")
 ```
 
 ## `Collectors.min_by(comparator)`
 
-Returns a collector function that finds the minimum element according to the provided comparator. Returns an empty `Opt` (a custom optional type) if the iterable is empty.
+Returns a collector function that finds the minimum element according to the provided comparator. Returns an empty `Opt` if the iterable is empty.
 
 **Signature:**
 ```python
@@ -541,25 +528,24 @@ def min_by(comparator: Callable[[T, T], int]) -> Callable[[Iterable[T]], Opt[T]]
 
 **Example:**
 ```python
-# from jstreams import Stream (hypothetical)
-# from jstreams.stream import Opt (hypothetical)
+from jstreams.stream import Stream, Opt
 from jstreams.collectors import Collectors
 
-# items = [{"name": "A", "value": 10}, {"name": "B", "value": 5}, {"name": "C", "value": 15}]
-# stream_instance = Stream.of_iterable(items)
-#
-# def compare_items(item1, item2):
-#     if item1["value"] > item2["value"]: return 1
-#     if item1["value"] < item2["value"]: return -1
-#     return 0
-#
-# min_opt = stream_instance.collect_using(Collectors.min_by(compare_items))
-# if min_opt.is_present():
-#     # min_opt.get() would be: {"name": "B", "value": 5}
-#     print(min_opt.get())
-#
-# empty_stream = Stream.of_iterable([])
-# min_empty_opt = empty_stream.collect_using(Collectors.min_by(compare_items))
-# # min_empty_opt.is_present() would be False
-# print(min_empty_opt.is_present())
+items = [{"name": "A", "value": 10}, {"name": "B", "value": 5}, {"name": "C", "value": 15}]
+
+def compare_items_value(item1, item2):
+    if item1["value"] > item2["value"]: return 1
+    if item1["value"] < item2["value"]: return -1
+    return 0
+
+min_opt: Opt[dict] = Stream(items).collect_using(Collectors.min_by(compare_items_value))
+if min_opt.is_present():
+    # min_opt.get() will be: {"name": "B", "value": 5}
+    print(f"Min item: {min_opt.get()}")
+else:
+    print("No min item found.")
+
+empty_min_opt: Opt[dict] = Stream([]).collect_using(Collectors.min_by(compare_items_value))
+# empty_min_opt.is_present() will be False
+print(f"Is min present in empty stream? {empty_min_opt.is_present()}")
 ```
