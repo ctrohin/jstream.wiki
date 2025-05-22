@@ -111,7 +111,7 @@ These functions return `Predicate` objects (from `jstreams.predicate`) that can 
 
 ```python
 from jstreams.tuples import Pair, Triplet, left_matches, right_matches, middle_matches
-from jstreams.predicate import is_positive, str_starts_with # Assuming these are available
+from jstreams.predicate import is_positive, str_starts_with
 from jstreams.stream import Stream # For stream example
 
 # Example data
