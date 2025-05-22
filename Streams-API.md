@@ -177,7 +177,7 @@ print(f"Pairwise: {result_pairwise}") # Output: Pairwise: [(1, 2), (2, 3), (3, 4
 # Intersperse
 s_intersperse = Stream([1,2,3])
 result_intersperse = s_intersperse.intersperse(0).to_list()
-print(f"Intersperse with 0: {result_intersperse}") # Output: Intersperse with 0: [1, 0, 2, 0, 3]
+print(f"Intersperse with 0: {result_intersperse}") # Output: Intersperse with 0: [1, 0, 2, 0, 3, 0]
 ```
 
 # Terminal Operations (Trigger computation and return a result)
