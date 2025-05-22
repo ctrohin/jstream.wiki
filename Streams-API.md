@@ -31,8 +31,7 @@ There are several ways to create a `Stream` instance:
 *   **`pair_stream(left: Iterable[T], right: Iterable[V]) -> Stream[Pair[T, V]]`**: Creates a stream of `Pair` objects by zipping two iterables.
 
 ```python
-from jstreams.stream import Stream, stream, pair_stream, Pair # Assuming Pair is also in stream or utils
-from jstreams.utils import is_not_none # For of_nullable example
+from jstreams import Stream, stream, pair_stream, Pair, is_not_none
 
 # Basic creation
 s1 = Stream([1, 2, 3, 4, 5])
@@ -114,8 +113,7 @@ These operations transform the stream but don't trigger immediate computation.
 *   **`intersperse(separator: T) -> Stream[T]`**: Inserts `separator` between each element.
 
 ```python
-from jstreams.stream import Stream, Pair
-from jstreams.utils import is_not_none # For non_null example
+from jstreams import Stream, Pair, is_not_none
 
 s = Stream([1, 2, None, 3, 4, None, 5])
 
@@ -207,7 +205,7 @@ print(f"Intersperse with 0: {result_intersperse}") # Output: Intersperse with 0:
 *   **`none_none() -> bool`**: Checks if no element is `None`. (May short-circuit).
 
 ```python
-from jstreams.stream import Stream, Opt
+from jstreams import Stream, Opt
 
 s = Stream([1, 2, 3, 4, 5])
 
@@ -215,12 +213,10 @@ s = Stream([1, 2, 3, 4, 5])
 first_el_opt = s.first() # Opt(1)
 print(f"First element: {first_el_opt.get_actual()}")
 
-s = Stream([1, 2, 3, 4, 5]) # Recreate stream as it's consumed
 first_even_opt = s.find_first(lambda x: x % 2 == 0) # Opt(2)
 print(f"First even: {first_even_opt.get_actual()}")
 
 # AnyMatch / AllMatch / NoneMatch
-s = Stream([1, 2, 3, 4, 5])
 has_even = s.any_match(lambda x: x % 2 == 0) # True
 print(f"Has even: {has_even}")
 
@@ -237,12 +233,10 @@ s = Stream([1, 2, 2, 3, 1])
 my_list = s.to_list() # [1, 2, 2, 3, 1]
 print(f"To List: {my_list}")
 
-s = Stream([1, 2, 2, 3, 1]) # Recreate
 my_set = s.to_set() # {1, 2, 3}
 print(f"To Set: {my_set}")
 
 s = Stream([("a", 1), ("b", 2)])
-# Assuming Pair has left() and right() or direct tuple access
 my_dict_from_pairs = s.to_dict(lambda p: p[0], lambda p: p[1]) # {'a': 1, 'b': 2}
 print(f"To Dict from pairs: {my_dict_from_pairs}")
 
