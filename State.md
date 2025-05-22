@@ -157,7 +157,7 @@ Like `use_state`, it uses a `key` to identify the state and a `default_value` fo
 ```python
 import time
 import threading
-from jstreams.state import use_async_state # Assuming jstreams.state is in PYTHONPATH
+from jstreams.state import use_async_state
 
 # Define an asynchronous callback
 def status_changed_async(new_status, old_status):
@@ -188,7 +188,7 @@ print(f"[{main_thread_name}] Main thread doing other work...")
 time.sleep(1.5) # Allow time for async tasks to complete
 print(f"[{main_thread_name}] Main thread finished.")
 
-# Expected output (order of ASYNC messages from different threads might vary, assuming correct implementation):
+# Expected output (order of ASYNC messages from different threads might vary:
 # [MainThread] Initial status: IDLE
 # [MainThread] Setting status to 'PROCESSING'...
 # [Thread-1 (or similar)] ASYNC: Status changed from 'IDLE' to 'PROCESSING'. Processing...
