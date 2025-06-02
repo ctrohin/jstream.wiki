@@ -242,15 +242,15 @@ The `RX` class provides static factory methods for creating common `RxOperator` 
 *   **`RX.drop(typ, count)` / `rx_drop(typ, count)`**: Skips the first `count` items.
 *   **`RX.drop_while(predicate)` / `rx_drop_while(predicate)`**: Skips items while a predicate is true.
 *   **`RX.drop_until(predicate)` / `rx_drop_until(predicate)`**: Skips items until a predicate becomes true.
-*   **`RX.distinct_until_changed(key_selector=None)` / `rx_distinct_until_changed(...)`**: Emits only items that are different from their immediate predecessor.
+*   **`RX.distinct_until_changed(typ,key_selector=None)` / `rx_distinct_until_changed(...)`**: Emits only items that are different from their immediate predecessor.
 *   **`RX.tap(action)` / `rx_tap(action)`**: Performs a side-effect for each item.
 *   **`RX.of_type(typ)` / `rx_of_type(typ)`**: Filters items to only those of a specific type.
 *   **`RX.ignore_all()` / `rx_ignore_all()`**: Discards all items, only passing completion or error.
 *   **`RX.ignore(predicate)`**: Discards items matching the predicate.
-*   **`RX.debounce(timespan)` / `rx_debounce(timespan)`**: Emits an item only if a particular timespan has passed without another item.
-*   **`RX.throttle(timespan)` / `rx_throttle(timespan)`**: Emits an item, then ignores subsequent items for a timespan.
-*   **`RX.buffer(timespan)` / `rx_buffer(timespan)`**: Collects items for a timespan and emits them as a list.
-*   **`RX.buffer_count(count)` / `rx_buffer_count(count)`**: Collects a specific number of items and emits them as a list.
+*   **`RX.debounce(typ, timespan)` / `rx_debounce(typ, timespan)`**: Emits an item only if a particular timespan has passed without another item.
+*   **`RX.throttle(typ, timespan)` / `rx_throttle(typ, timespan)`**: Emits an item, then ignores subsequent items for a timespan.
+*   **`RX.buffer(typ, timespan)` / `rx_buffer(typ, timespan)`**: Collects items for a timespan and emits them as a list.
+*   **`RX.buffer_count(typ, count)` / `rx_buffer_count(typ, count)`**: Collects a specific number of items and emits them as a list.
 
 **Example using `RX` factory methods:**
 
@@ -262,8 +262,8 @@ data_stream = Flowable([10, 15, 20, 25, 30, 35, 20, 25])
 processed = data_stream.pipe(
     RX.filter(lambda x: x > 15),        # [20, 25, 30, 35, 20, 25]
     RX.map(lambda x: f"Value: {x}"),    # ["Value: 20", "Value: 25", ...]
-    RX.distinct_until_changed(),        # Skips consecutive duplicates
-    RX.take(int, 3)                     # Takes the first 3 of the transformed distinct items
+    RX.distinct_until_changed(str),        # Skips consecutive duplicates
+    RX.take(str, 3)                     # Takes the first 3 of the transformed distinct items
                                         # Note: RX.take needs a type hint for T,
                                         # but since the previous map changed type to str,
                                         # we need to specify the type with RX.take(str, 3) or just rx_take(str, 3)
@@ -274,7 +274,7 @@ from jstreams.rx import rx_take
 processed_alt = data_stream.pipe(
     RX.filter(lambda x: x > 15),
     RX.map(lambda x: f"Value: {x}"),
-    RX.distinct_until_changed(),
+    RX.distinct_until_changed(str),
     rx_take(str, 3)
 )
 
